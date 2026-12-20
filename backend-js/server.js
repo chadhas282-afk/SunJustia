@@ -98,3 +98,23 @@ const LEGAL_KNOWLEDGE_BASE = [
         change_explanation: "Criminal breach of trust. Enhanced punishment and mandatory electronic record admissibility under Section 61 of Bharatiya Sakshya Adhiniyam (BSA)."
       },
       {
+        bns_section: "Section 66D, IT Act 2000",
+        ipc_section: "Section 419, IPC (1860)",
+        change_explanation: "Cheating by personation using computer resource. Invoked alongside BNS Section 319 for impersonation and cyber-enabled deception."
+      }
+    ],
+    advice_en: "1. Immediately file a cyber complaint on the National Cyber Crime Reporting Portal (cybercrime.gov.in) or dial 1930 within the golden hour to freeze suspect bank accounts.\n2. Preserve digital evidence: bank statements, transaction IDs, WhatsApp/email communications, and screenshot timestamps.\n3. File a formal written complaint with the local Cyber Crime Police Station requesting an FIR under Section 318 of BNS, 2023.\n4. Send a formal legal notice to the accused demanding immediate restitution of the defrauded sum within 15 days.",
+    advice_hi: "1. तुरंत राष्ट्रीय साइबर अपराध पोर्टल (cybercrime.gov.in) पर शिकायत दर्ज करें या संदिग्ध बैंक खातों को फ्रीज करवाने के लिए हेल्पलाइन 1930 पर कॉल करें।\n2. सभी डिजिटल सबूत सुरक्षित रखें: बैंक स्टेटमेंट, यूटीआई/लेनदेन संदर्भ संख्या, चैट/ईमेल और स्क्रीनशॉट।\n3. भारतीय न्याय संहिता (BNS), 2023 की धारा 318 के तहत एफआईआर (FIR) दर्ज कराने के लिए स्थानीय साइबर पुलिस स्टेशन में लिखित आवेदन दें।\n4. आरोपी को 15 दिनों के भीतर राशि वापस लौटाने का कानूनी नोटिस (Legal Notice) भिजवाएं।"
+  },
+  {
+    keywords: ["theft", "stolen", "robbery", "chori", "loot", "phone", "vehicle", "car", "bike"],
+    category: "Theft & Extortion",
+    sections: [
+      {
+        bns_section: "Section 303(2), BNS (2023)",
+        ipc_section: "Section 379, IPC (1860)",
+        change_explanation: "Punishment for theft. BNS introduces community service as a sentencing alternative for first-time petty theft where stolen value is under Rs. 5,000 upon restitution."
+      },
+      {
+        bns_section: "Section 305, BNS (2023)",
+        ipc_section: "Section 380, IPC (1860)",
