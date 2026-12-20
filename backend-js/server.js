@@ -138,3 +138,23 @@ const LEGAL_KNOWLEDGE_BASE = [
         ipc_section: "Section 503/506, IPC (1860)",
         change_explanation: "Criminal intimidation. Clearly distinguishes simple intimidation from threats causing fear of grievous hurt or death."
       }
+    ],
+    advice_en: "1. Seek immediate medical attention and obtain a Medico-Legal Certificate (MLC) from a government or registered hospital to document physical injuries.\n2. Report the incident to the local police station to register an FIR under Section 115 & Section 351 of BNS, 2023.\n3. Preserve witness testimonies, CCTV footage from nearby establishments, and photographic records of injuries.",
+    advice_hi: "1. तुरंत नजदीकी सरकारी या मान्यता प्राप्त अस्पताल में मेडिकल जांच करवाएं और मेडिको-लीगल सर्टिफिकेट (MLC) प्राप्त करें।\n2. BNS 2023 की धारा 115 एवं धारा 351 के अंतर्गत नजदीकी पुलिस थाने में तत्काल प्राथमिकी (FIR) दर्ज करवाएं।\n3. चोटों के फोटोग्राफ, आसपास के सीसीटीवी फुटेज और चश्मदीद गवाहों के बयान सुरक्षित रखें।"
+  },
+  {
+    keywords: ["rent", "tenant", "landlord", "evict", "lease", "agreement", "deposit", "makan", "kiraya"],
+    category: "Tenancy & Property Disputes",
+    sections: [
+      {
+        bns_section: "Section 329, BNS (2023)",
+        ipc_section: "Section 441/447, IPC (1860)",
+        change_explanation: "Criminal trespass and unlawful retention of property. Distinguishes civil tenancy default from criminal trespass."
+      },
+      {
+        bns_section: "Transfer of Property Act, 1882 (Sec 106)",
+        ipc_section: "Civil Law Remedy",
+        change_explanation: "Governs statutory notice for termination of monthly tenancy and formal eviction procedures before Rent Control Court."
+      }
+    ],
+    advice_en: "1. Review the existing executed Lease/Rent Agreement and clauses regarding notice period, lock-in duration, and security deposit return.\n2. Send a formal Legal Notice through an advocate under Section 106 of the Transfer of Property Act, giving 15 to 30 days to remedy the breach.\n3. If unresolved, file an Eviction Petition or Summary Suit before the competent Rent Authority / Civil Court having territorial jurisdiction.",
