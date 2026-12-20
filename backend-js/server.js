@@ -18,3 +18,22 @@ const pool = new Pool({
 });
 
 async function setupDatabase() {
+  try {
+    const client = await pool.connect();
+    await client.query(`CREATE EXTENSION IF NOT EXISTS vector;`);
+    
+    await client.query(`
+      DO $$ BEGIN
+        CREATE TYPE user_role AS ENUM ('CLIENT', 'LAWYER', 'JUDGE');
+      EXCEPTION
+        WHEN duplicate_object THEN null;
+      END $$;
+    `);
+
+    await client.query(`
+      DO $$ BEGIN
+        CREATE TYPE doc_type AS ENUM ('AFFIDAVIT', 'RENT_AGREEMENT', 'LEGAL_NOTICE');
+      EXCEPTION
+        WHEN duplicate_object THEN null;
+      END $$;
+    `);
