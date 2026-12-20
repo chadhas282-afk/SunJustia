@@ -218,3 +218,23 @@ async function consultLegalAI(query, context) {
     2. Provide clear, professional legal advice and next steps. The advice MUST be bilingual (Hindi and English).
     3. Identify the applicable sections. For each section, provide the new section under Bhartiya Nyaya Sanhita (BNS, 2023), the corresponding old section under the Indian Penal Code (IPC, 1860) for historical reference, and a brief explanation of what changed.
     
+    Respond STRICTLY in JSON format with two keys:
+    1. "advice": Detailed bilingual advice string.
+    2. "applicable_sections": A list of objects, each containing:
+       - "bns_section": (String) The new BNS section
+       - "ipc_section": (String) The old IPC section
+       - "change_explanation": (String) Brief explanation of changes
+    `;
+
+    const candidateModels = ["gemini-1.5-flash", "gemini-2.0-flash", "gemini-2.5-flash"];
+    for (const modelName of candidateModels) {
+      try {
+        const model = genAI.getGenerativeModel({ model: modelName, generationConfig: { responseMimeType: "application/json" } });
+        const result = await model.generateContent(prompt);
+        const response = await result.response;
+        const text = response.text();
+        return JSON.parse(text);
+      } catch (e) {
+        console.warn(`Attempt with ${modelName} failed: ${e.message}`);
+      }
+    }
