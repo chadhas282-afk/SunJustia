@@ -58,3 +58,22 @@ async function setupDatabase() {
           id SERIAL PRIMARY KEY,
           case_id INTEGER REFERENCES cases(id),
           doc_type doc_type,
+          content TEXT,
+          generated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE TABLE IF NOT EXISTS indian_law_embeddings (
+          id SERIAL PRIMARY KEY,
+          act_name VARCHAR,
+          section_number VARCHAR,
+          title VARCHAR,
+          raw_text TEXT,
+          embedding vector(768)
+      );
+    `);
+    client.release();
+    console.log("Database tables checked/created successfully.");
+  } catch (err) {
+    console.error("Warning: Could not connect to database or create tables. Check your DATABASE_URL. Error:", err.message);
+  }
+}
+setupDatabase();
