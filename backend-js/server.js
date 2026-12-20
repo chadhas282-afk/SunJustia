@@ -198,3 +198,23 @@ async function getEmbedding(text) {
     const result = await model.embedContent(text);
     const embedding = result.embedding.values;
     if (embedding.length > 768) {
+       return embedding.slice(0, 768);
+    }
+    return embedding;
+  } catch (e) {
+    console.error(`Warning: Failed to generate embedding: ${e.message}`);
+    return Array(768).fill(0.0);
+  }
+}
+
+async function consultLegalAI(query, context) {
+  if (genAI) {
+    const prompt = `
+    You are an expert Indian Legal Advisor and Dual-Mapping Legal Scholar. You are SunJustia, an AI legal assistant.
+    Based on the following relevant sections from Indian Law:
+    ${context}
+    
+    1. Detect the input language (Hindi, Hinglish, or English) of the query: "${query}"
+    2. Provide clear, professional legal advice and next steps. The advice MUST be bilingual (Hindi and English).
+    3. Identify the applicable sections. For each section, provide the new section under Bhartiya Nyaya Sanhita (BNS, 2023), the corresponding old section under the Indian Penal Code (IPC, 1860) for historical reference, and a brief explanation of what changed.
+    
