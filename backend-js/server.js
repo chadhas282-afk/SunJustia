@@ -177,3 +177,24 @@ function getFallbackLegalAnalysis(query) {
 
 **English:**
 ${matched.advice_en}
+
+---
+
+**हिंदी (Hindi):**
+${matched.advice_hi}`;
+
+  return {
+    advice: adviceText,
+    applicable_sections: matched.sections
+  };
+}
+
+async function getEmbedding(text) {
+  if (!genAI) {
+    return Array(768).fill(0.0);
+  }
+  try {
+    const model = genAI.getGenerativeModel({ model: "text-embedding-004" });
+    const result = await model.embedContent(text);
+    const embedding = result.embedding.values;
+    if (embedding.length > 768) {
