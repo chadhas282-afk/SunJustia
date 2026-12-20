@@ -77,3 +77,24 @@ async function setupDatabase() {
   }
 }
 setupDatabase();
+
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY || process.env.FREE_AI_API_KEY;
+const isValidKey = GEMINI_API_KEY && !GEMINI_API_KEY.startsWith("AQ.") && GEMINI_API_KEY.length > 20;
+const genAI = isValidKey ? new GoogleGenerativeAI(GEMINI_API_KEY) : null;
+
+const LEGAL_KNOWLEDGE_BASE = [
+  {
+    keywords: ["cheat", "fraud", "scam", "money", "transaction", "bank", "online", "crypto", "upi", "dhokhadhadi", "paisa"],
+    category: "Financial Fraud & Cheating",
+    sections: [
+      {
+        bns_section: "Section 318, BNS (2023)",
+        ipc_section: "Section 420, IPC (1860)",
+        change_explanation: "Cheating and dishonestly inducing delivery of property. BNS 2023 modernizes penalties and specifically encompasses digital financial transactions and electronic deceit."
+      },
+      {
+        bns_section: "Section 316, BNS (2023)",
+        ipc_section: "Section 405/406, IPC (1860)",
+        change_explanation: "Criminal breach of trust. Enhanced punishment and mandatory electronic record admissibility under Section 61 of Bharatiya Sakshya Adhiniyam (BSA)."
+      },
+      {
