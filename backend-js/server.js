@@ -158,3 +158,22 @@ const LEGAL_KNOWLEDGE_BASE = [
       }
     ],
     advice_en: "1. Review the existing executed Lease/Rent Agreement and clauses regarding notice period, lock-in duration, and security deposit return.\n2. Send a formal Legal Notice through an advocate under Section 106 of the Transfer of Property Act, giving 15 to 30 days to remedy the breach.\n3. If unresolved, file an Eviction Petition or Summary Suit before the competent Rent Authority / Civil Court having territorial jurisdiction.",
+    advice_hi: "1. किराएदारी अनुबंध (Rent Agreement) के नियमों, नोटिस अवधि और सिक्योरिटी डिपॉजिट की शर्तों की समीक्षा करें।\n2. ट्रांसफर ऑफ प्रॉपर्टी एक्ट की धारा 106 के तहत 15-30 दिनों का समय देते हुए वकील के माध्यम से विधिवत कानूनी नोटिस भेजें।\n3. समाधान न होने पर सक्षम रेंट ट्रिब्यूनल या सिविल कोर्ट में बेदखली याचिका (Eviction Petition) दायर करें।"
+  }
+];
+
+function getFallbackLegalAnalysis(query) {
+  const qLower = (query || "").toLowerCase();
+  
+  let matched = LEGAL_KNOWLEDGE_BASE.find(item => 
+    item.keywords.some(kw => qLower.includes(kw))
+  );
+
+  if (!matched) {
+    matched = LEGAL_KNOWLEDGE_BASE[0];
+  }
+
+  const adviceText = `### Legal Analysis & Strategic Guidance (कानूनी विश्लेषण एवं सलाह)
+
+**English:**
+${matched.advice_en}
