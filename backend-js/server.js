@@ -37,3 +37,24 @@ async function setupDatabase() {
         WHEN duplicate_object THEN null;
       END $$;
     `);
+
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS users (
+          id SERIAL PRIMARY KEY,
+          name VARCHAR,
+          email VARCHAR UNIQUE,
+          password_hash VARCHAR,
+          role user_role
+      );
+      CREATE TABLE IF NOT EXISTS cases (
+          id SERIAL PRIMARY KEY,
+          client_id INTEGER REFERENCES users(id),
+          lawyer_id INTEGER REFERENCES users(id),
+          title VARCHAR,
+          description TEXT,
+          status VARCHAR DEFAULT 'OPEN'
+      );
+      CREATE TABLE IF NOT EXISTS legal_documents (
+          id SERIAL PRIMARY KEY,
+          case_id INTEGER REFERENCES cases(id),
+          doc_type doc_type,
