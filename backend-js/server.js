@@ -118,3 +118,23 @@ const LEGAL_KNOWLEDGE_BASE = [
       {
         bns_section: "Section 305, BNS (2023)",
         ipc_section: "Section 380, IPC (1860)",
+        change_explanation: "Theft in dwelling house or means of transport. Aggravated circumstances are codified with standardized imprisonment."
+      }
+    ],
+    advice_en: "1. File an immediate e-FIR or visit the nearest police station under whose jurisdiction the incident occurred under Section 303 of BNS, 2023.\n2. Obtain a stamped copy of the FIR / Zero-FIR and General Diary (GD) entry for insurance and investigation purposes.\n3. In case of mobile/vehicle theft, block the IMEI via CEIR portal and notify your telecom/insurance provider promptly.",
+    advice_hi: "1. निकटतम पुलिस थाने में BNS 2023 की धारा 303 के तहत तत्काल ई-एफआईआर या लिखित एफआईआर दर्ज कराएं।\n2. बीमा क्लेम और कानूनी रिकॉर्ड के लिए एफआईआर की प्रमाणित प्रति और जीडी (GD) नंबर प्राप्त करें।\n3. मोबाइल चोरी की स्थिति में CEIR पोर्टल के जरिए IMEI ब्लॉक करवाएं और दूरसंचार सेवा प्रदाता को सूचित करें।"
+  },
+  {
+    keywords: ["beat", "assault", "fight", "hit", "injury", "hurt", "attack", "marpeet", "chot", "dhamki", "threat"],
+    category: "Hurt & Criminal Intimidation",
+    sections: [
+      {
+        bns_section: "Section 115, BNS (2023)",
+        ipc_section: "Section 323, IPC (1860)",
+        change_explanation: "Voluntarily causing hurt. Restructured under Chapter VI of BNS focusing on offences against the human body."
+      },
+      {
+        bns_section: "Section 351, BNS (2023)",
+        ipc_section: "Section 503/506, IPC (1860)",
+        change_explanation: "Criminal intimidation. Clearly distinguishes simple intimidation from threats causing fear of grievous hurt or death."
+      }
