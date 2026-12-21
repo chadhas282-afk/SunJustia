@@ -418,3 +418,23 @@ app.post('/api/v1/legal/consult', async (req, res) => {
     res.status(500).json({ detail: `AI Service error: ${err.message}` });
   }
 });
+
+app.post('/api/v1/documents/draft', async (req, res) => {
+  try {
+    const { doc_type, case_facts } = req.body;
+    const draftContent = await draftLegalDocument(doc_type, case_facts);
+    res.json({ markdown_draft: draftContent });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ detail: `Failed to generate draft: ${err.message}` });
+  }
+});
+
+app.post('/api/v1/documents/export-pdf', async (req, res) => {
+  try {
+    const { markdown_content } = req.body;
+    
+    const htmlContent = marked.parse(markdown_content);
+    const htmlWrapper = `
+      <!DOCTYPE html>
+      <html>
