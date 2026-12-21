@@ -298,3 +298,23 @@ export default function App() {
             >
               Switch Role ({role.toLowerCase()})
             </button>
+          </div>
+        </div>
+      </header>
+
+      <main className="container mx-auto px-6 py-8 flex-1 flex flex-col lg:flex-row gap-8 min-h-0">
+        
+        <div className="w-full lg:w-1/2 flex flex-col gap-6 h-full">
+          
+          <section className="bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 shadow-2xl relative overflow-hidden group">
+            <div className="absolute inset-0 bg-gradient-to-br from-amber-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+            
+            <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100 mb-4 flex items-center gap-2">
+              <BookOpen className="w-5 h-5 text-amber-500" />
+              Case Facts & Query Search
+            </h2>
+            
+            <div className="relative">
+              <textarea
+                value={caseFacts}
+                onChange={(e) => setCaseFacts(e.target.value)}
