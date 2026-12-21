@@ -318,3 +318,23 @@ export default function App() {
               <textarea
                 value={caseFacts}
                 onChange={(e) => setCaseFacts(e.target.value)}
+                placeholder="Dictate or type your case facts, incidents, or legal queries here. Our AI will analyze them against the new BNS framework..."
+                className="w-full h-40 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl p-5 pr-14 resize-none focus:outline-none focus:ring-2 focus:ring-amber-500/50 text-zinc-800 dark:text-zinc-200 placeholder:text-zinc-500 transition-all shadow-inner"
+              />
+              
+              <button
+                onClick={toggleRecording}
+                className={`absolute bottom-4 right-4 p-3 rounded-xl transition-all duration-300 shadow-lg cursor-pointer ${
+                  isRecording 
+                    ? "bg-red-500 text-white animate-pulse shadow-red-500/20" 
+                    : "bg-zinc-100 dark:bg-zinc-800 text-amber-400 hover:bg-zinc-200 dark:hover:bg-zinc-700 hover:scale-105"
+                }`}
+                title={isRecording ? "Stop Recording" : "Start Voice Dictation"}
+              >
+                {isRecording ? <MicOff className="w-5 h-5" /> : <Mic className="w-5 h-5" />}
+              </button>
+            </div>
+            
+            <button
+              onClick={handleAnalyzeCase}
+              disabled={isLoading || !caseFacts.trim()}
