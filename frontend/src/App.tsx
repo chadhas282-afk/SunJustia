@@ -118,3 +118,23 @@ export default function App() {
         recognitionRef.current.onend = () => setIsRecording(false);
       }
     }
+  }, []);
+
+  const toggleRecording = () => {
+    if (isRecording) {
+      recognitionRef.current?.stop();
+      setIsRecording(false);
+    } else {
+      recognitionRef.current?.start();
+      setIsRecording(true);
+    }
+  };
+
+  const handleAnalyzeCase = async () => {
+    if (!caseFacts.trim()) return;
+    setIsLoading(true);
+
+    const API_BASE = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+
+    try {
+      const consultRes = await fetch(`${API_BASE}/api/v1/legal/consult`, {
