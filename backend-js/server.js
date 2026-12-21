@@ -278,3 +278,23 @@ Verified at ____________ on this **${currentDate}** that the contents of paragra
 
   if (docType === "RENT_AGREEMENT") {
     return `# RESIDENTIAL LEASE & RENT AGREEMENT
+
+This Agreement is made and entered into on this **${currentDate}** at ____________ by and between:
+
+**THE LESSOR / LANDLORD:**
+Party of the First Part, lawful owner of the premises.
+
+**AND**
+
+**THE LESSEE / TENANT:**
+Party of the Second Part.
+
+### RECITALS & CASE SPECIFICS:
+${caseFacts}
+
+### TERMS AND CONDITIONS:
+1. **Tenancy Period:** The tenancy is granted for an initial term of 11 (Eleven) months commencing from today.
+2. **Monthly Rent & Security Deposit:** The Lessee agrees to pay the mutually settled monthly rent on or before the 7th of each English calendar month, and has deposited interest-free refundable security deposit.
+3. **Usage:** The premises shall be utilized exclusively for lawful residential purposes.
+4. **Maintenance & Utility:** Water and electricity charges shall be borne by the Lessee according to meter readings.
+5. **Termination:** Either party may terminate this agreement by serving one month's prior written notice.
