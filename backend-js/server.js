@@ -318,3 +318,23 @@ ${caseFacts}
 
 **To,**
 The Addressee / Opposite Party,
+Address: __________________________________
+
+**Sub:** Formal Legal Notice for Redressal and Compliance.
+
+**Dear Sir / Madam,**
+
+Under instructions from and on behalf of my client, I hereby serve upon you this formal Legal Notice setting out the following grievances:
+
+### STATEMENT OF FACTS:
+1. My client states that:
+   > "${caseFacts}"
+2. That by doing the aforesaid acts or failing to perform your obligations, you have caused severe financial loss, mental harassment, and legal injury to my client.
+3. That your conduct attracts civil liabilities as well as penal provisions under the relevant sections of the **Bhartiya Nyaya Sanhita (BNS), 2023**.
+
+### DEMAND:
+You are hereby called upon to comply with the rightful demands of my client and rectify the default within **15 (Fifteen) days** from the receipt of this notice, failing which my client has given me strict instructions to initiate appropriate Civil and Criminal proceedings against you before the Court of competent jurisdiction, solely at your risk, cost, and consequences.
+
+A copy of this notice has been preserved in our records for necessary judicial proceedings.
+
+Yours faithfully,
