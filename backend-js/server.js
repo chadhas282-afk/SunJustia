@@ -378,3 +378,23 @@ async function draftLegalDocument(docType, caseFacts) {
 }
 
 app.get('/', (req, res) => {
+  res.json({ message: "Welcome to SunJustia Unified API" });
+});
+
+app.post('/api/v1/legal/consult', async (req, res) => {
+  try {
+    const { query } = req.body;
+    let contextStr = "Provide general Indian Legal advice.";
+    
+    try {
+      const queryEmbedding = await getEmbedding(query);
+      if (queryEmbedding && queryEmbedding.some(v => v !== 0.0)) {
+        const queryEmbeddingStr = `[${queryEmbedding.join(',')}]`;
+        const { rows } = await pool.query(
+          `SELECT act_name, section_number, raw_text 
+           FROM indian_law_embeddings 
+           ORDER BY embedding <-> $1 
+           LIMIT 3`,
+          [queryEmbeddingStr]
+        );
+        
