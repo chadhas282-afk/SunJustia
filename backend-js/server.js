@@ -238,3 +238,23 @@ async function consultLegalAI(query, context) {
         console.warn(`Attempt with ${modelName} failed: ${e.message}`);
       }
     }
+  }
+
+  return getFallbackLegalAnalysis(query);
+}
+
+function getFallbackDocumentDraft(docType, caseFacts) {
+  const currentDate = new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' });
+  
+  if (docType === "AFFIDAVIT") {
+    return `# BEFORE THE COMPETENT AUTHORITY / NOTARY PUBLIC
+
+## GENERAL AFFIDAVIT
+
+I, the Deponent, having permanent residence at the address disclosed hereunder, do hereby solemnly affirm and declare on oath as under:
+
+1. **Identity & Competence:** That I am an adult citizen of India, sound of mind, and fully competent to make and depose this affidavit.
+2. **Statement of Material Facts:**
+   > "${caseFacts}"
+3. **Truthfulness:** That the facts stated above are true and correct to the best of my personal knowledge, belief, and information, and nothing material has been concealed or misrepresented herein.
+4. **Legal Recourse:** That this affidavit is executed for presenting before the concerned statutory, judicial, or administrative authority for all legal intents and purposes.
