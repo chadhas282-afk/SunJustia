@@ -458,3 +458,23 @@ app.post('/api/v1/documents/export-pdf', async (req, res) => {
       </body>
       </html>
     `;
+
+    const file = { content: htmlWrapper };
+    const options = { format: 'A4', margin: { top: '20px', bottom: '40px', left: '20px', right: '20px' } };
+    
+    const pdfBuffer = await htmlPdf.generatePdf(file, options);
+    
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', 'attachment; filename=draft.pdf');
+    res.send(pdfBuffer);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ detail: `Failed to export PDF: ${err.message}` });
+  }
+});
+
+const PORT = process.env.PORT || 8000;
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`SunJustia Unified Backend (JS) listening on port ${PORT}`);
+  });
