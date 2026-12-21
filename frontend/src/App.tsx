@@ -138,3 +138,23 @@ export default function App() {
 
     try {
       const consultRes = await fetch(`${API_BASE}/api/v1/legal/consult`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query: caseFacts }),
+      });
+      
+      if (!consultRes.ok) {
+        throw new Error(`Consult request failed: ${consultRes.statusText}`);
+      }
+
+      const consultData = await consultRes.json();
+      setAnalysisResult({
+        legalAdvice: consultData.advice || "No advice returned.",
+        applicableSections: consultData.applicable_sections || [],
+      });
+      
+      const draftRes = await fetch(`${API_BASE}/api/v1/documents/draft`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ 
+          doc_type: role === "CLIENT" ? "AFFIDAVIT" : "LEGAL_NOTICE", 
