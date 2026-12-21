@@ -438,3 +438,23 @@ app.post('/api/v1/documents/export-pdf', async (req, res) => {
     const htmlWrapper = `
       <!DOCTYPE html>
       <html>
+      <head>
+        <style>
+          body { font-family: Helvetica, Arial, sans-serif; padding: 20px; font-size: 14px; }
+          .header { text-align: center; font-size: 20px; font-weight: bold; margin-bottom: 20px; }
+          .footer { text-align: center; font-size: 10px; font-style: italic; color: #555; position: fixed; bottom: 10px; width: 100%; }
+          .signature { margin-top: 40px; }
+          .signature .right { text-align: right; }
+          .signature .left { text-align: left; margin-top: 20px; }
+        </style>
+      </head>
+      <body>
+        <div class="header">SunJustia - Legal Draft</div>
+        <div>${htmlContent}</div>
+        <div class="signature">
+          <div class="right">_______________________<br>Advocate Signature</div>
+          <div class="left">_______________________<br>Verification Notary</div>
+        </div>
+      </body>
+      </html>
+    `;
