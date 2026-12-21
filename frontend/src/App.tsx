@@ -178,3 +178,23 @@ export default function App() {
             {
               bns_section: "Section 318, BNS",
               ipc_section: "Section 420, IPC",
+              change_explanation: "Cheating and dishonestly inducing delivery of property. The new law has streamlined the definition and tightened penal consequences for digital frauds."
+            },
+            {
+              bns_section: "Section 316, BNS",
+              ipc_section: "Section 406, IPC",
+              change_explanation: "Criminal breach of trust. Penalties have been made more severe for repeat offenders under BNS."
+            }
+          ]
+        });
+        setDraftContent("# Legal Notice\n\n**To:** The Accused\n\n**Subject:** Legal notice for financial fraud under Section 318 of BNS, 2023.\n\nSir/Madam,\n\nUnder instructions from my client, I hereby serve upon you the following legal notice:\n\n1. That you have unlawfully retained the sum of money.\n2. You are hereby called upon to return the said amount within 15 days of the receipt of this notice.\n\n*This is an AI generated draft for reference.*");
+        setIsLoading(false);
+      }, 1500);
+      return;
+    }
+
+    setIsLoading(false);
+  };
+
+  const handleExportPDF = async () => {
+    if (!draftContent) return;
