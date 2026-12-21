@@ -398,3 +398,23 @@ app.post('/api/v1/legal/consult', async (req, res) => {
           [queryEmbeddingStr]
         );
         
+        const contextParts = rows.map(r => `Act: ${r.act_name}, Section: ${r.section_number}, Text: ${r.raw_text}`);
+        if (contextParts.length > 0) {
+          contextStr = "\n---\n" + contextParts.join("\n---\n");
+        }
+      }
+    } catch (e) {
+      console.error(`Warning: Database search failed or empty: ${e.message}`);
+      contextStr = "Provide general Indian Legal advice.";
+    }
+
+    const aiResponse = await consultLegalAI(query, contextStr);
+    res.json({
+      advice: aiResponse.advice || "No advice returned.",
+      applicable_sections: aiResponse.applicable_sections || []
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ detail: `AI Service error: ${err.message}` });
+  }
+});
