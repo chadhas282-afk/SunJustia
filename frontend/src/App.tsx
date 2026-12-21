@@ -258,3 +258,23 @@ export default function App() {
                 {r === "JUDGE" && <Gavel className="w-8 h-8" />}
               </div>
               <span className="font-bold text-zinc-800 dark:text-zinc-200 capitalize tracking-wide text-lg">{r.toLowerCase()}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 font-sans selection:bg-amber-500/30 selection:text-amber-200 flex flex-col">
+      
+      <header className="sticky top-0 z-50 w-full border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-950/80 backdrop-blur-md">
+        <div className="container mx-auto px-6 h-20 flex items-center justify-between">
+          
+          <div className="flex items-center gap-3">
+            <div className="p-2 bg-amber-500/10 rounded-xl">
+              <img 
+                src="/logo.png" 
+                alt="SunJustia Logo" 
+                className="w-8 h-8 rounded-md object-contain" 
+              />
