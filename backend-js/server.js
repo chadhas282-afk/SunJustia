@@ -478,3 +478,6 @@ if (!process.env.VERCEL) {
   app.listen(PORT, () => {
     console.log(`SunJustia Unified Backend (JS) listening on port ${PORT}`);
   });
+}
+
+module.exports = app;
