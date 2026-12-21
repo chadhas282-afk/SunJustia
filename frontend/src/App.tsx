@@ -238,3 +238,23 @@ export default function App() {
             src="/logo.png" 
             alt="SunJustia Logo" 
             className="w-24 h-24 rounded-2xl shadow-xl border border-zinc-200 dark:border-zinc-800 mx-auto mb-8 object-contain" 
+          />
+          <h1 className="text-4xl md:text-5xl font-bold text-zinc-900 dark:text-zinc-100 mb-4 tracking-tight">
+            Welcome to SunJustia <span className="text-amber-500">AI</span>
+          </h1>
+          <p className="text-lg text-zinc-600 dark:text-zinc-400">Please select your role to configure your workspace.</p>
+        </div>
+
+        <div className="z-10 flex flex-col sm:flex-row gap-6">
+          {(["CLIENT", "LAWYER", "JUDGE"] as Role[]).map((r) => (
+            <button
+              key={r}
+              onClick={() => handleSelectRole(r)}
+              className="flex flex-col items-center gap-4 p-8 bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-2xl hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:border-amber-500/50 hover:shadow-2xl hover:shadow-amber-500/10 transition-all duration-300 w-full sm:w-48 group cursor-pointer"
+            >
+              <div className="p-4 bg-zinc-50 dark:bg-zinc-950 rounded-xl group-hover:text-amber-500 text-zinc-600 dark:text-zinc-400 transition-colors border border-zinc-200 dark:border-zinc-800 group-hover:border-amber-500/30">
+                {r === "CLIENT" && <UserIcon className="w-8 h-8" />}
+                {r === "LAWYER" && <Briefcase className="w-8 h-8" />}
+                {r === "JUDGE" && <Gavel className="w-8 h-8" />}
+              </div>
+              <span className="font-bold text-zinc-800 dark:text-zinc-200 capitalize tracking-wide text-lg">{r.toLowerCase()}</span>
