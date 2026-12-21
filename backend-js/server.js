@@ -358,3 +358,23 @@ async function draftLegalDocument(docType, caseFacts) {
     Requirements:
     - Regardless of the input language (Hindi, Hinglish, English), the output document MUST be written entirely in formal English, appropriate for Indian courts and legal proceedings.
     - Format the document beautifully using Markdown.
+    - Ensure a mandatory disclaimer is appended at the very end stating this is AI-generated and not a substitute for formal legal counsel.
+    `;
+    
+    const candidateModels = ["gemini-1.5-flash", "gemini-2.0-flash", "gemini-2.5-flash"];
+    for (const modelName of candidateModels) {
+      try {
+        const model = genAI.getGenerativeModel({ model: modelName });
+        const result = await model.generateContent(prompt);
+        const response = await result.response;
+        return response.text();
+      } catch (e) {
+        console.warn(`Draft attempt with ${modelName} failed: ${e.message}`);
+      }
+    }
+  }
+
+  return getFallbackDocumentDraft(docType, caseFacts);
+}
+
+app.get('/', (req, res) => {
