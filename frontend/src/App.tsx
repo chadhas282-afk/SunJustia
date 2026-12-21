@@ -58,3 +58,23 @@ interface SpeechRecognitionInstance {
   onend: (() => void) | null;
   start: () => void;
   stop: () => void;
+}
+
+export default function App() {
+  const [role, setRole] = useState<Role | null>(null);
+  const [caseFacts, setCaseFacts] = useState("");
+  const [isRecording, setIsRecording] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [activeTab, setActiveTab] = useState<"BNS" | "IPC">("BNS");
+  
+  const [analysisResult, setAnalysisResult] = useState<AnalysisResult | null>(null);
+  const [draftContent, setDraftContent] = useState("");
+  const [isDarkMode, setIsDarkMode] = useState(true);
+  const [isExporting, setIsExporting] = useState(false);
+  const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
+
+  const handleSelectRole = (selectedRole: Role | null) => {
+    setRole(selectedRole);
+    setCaseFacts("");
+    setAnalysisResult(null);
+    setDraftContent("");
