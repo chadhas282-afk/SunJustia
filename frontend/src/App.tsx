@@ -18,3 +18,23 @@ import {
 import ReactMarkdown from "react-markdown";
 
 type Role = "CLIENT" | "LAWYER" | "JUDGE";
+
+interface SectionMapping {
+  bns_section: string;
+  ipc_section: string;
+  change_explanation: string;
+}
+
+interface AnalysisResult {
+  legalAdvice: string;
+  applicableSections: SectionMapping[];
+}
+
+interface SpeechRecognitionResultItem {
+  transcript: string;
+}
+
+interface SpeechRecognitionResult {
+  isFinal: boolean;
+  [index: number]: SpeechRecognitionResultItem;
+}
