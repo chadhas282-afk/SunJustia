@@ -298,3 +298,23 @@ ${caseFacts}
 3. **Usage:** The premises shall be utilized exclusively for lawful residential purposes.
 4. **Maintenance & Utility:** Water and electricity charges shall be borne by the Lessee according to meter readings.
 5. **Termination:** Either party may terminate this agreement by serving one month's prior written notice.
+
+**IN WITNESS WHEREOF**, the parties have signed and executed this agreement on the date first written above.
+
+<br/>
+**LESSOR (Landlord)** &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; **LESSEE (Tenant)**
+
+**WITNESS 1:** ______________________ &emsp;&emsp; **WITNESS 2:** ______________________
+
+---
+*Disclaimer: AI-generated template for reference. Standard stamp duty and registration under relevant State Tenancy Act apply.*`;
+  }
+
+  return `# LEGAL NOTICE
+
+**REGISTERED A.D. / SPEED POST / LEGAL NOTICE**
+
+**Date:** ${currentDate}
+
+**To,**
+The Addressee / Opposite Party,
