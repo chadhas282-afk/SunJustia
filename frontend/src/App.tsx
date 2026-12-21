@@ -158,3 +158,23 @@ export default function App() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ 
           doc_type: role === "CLIENT" ? "AFFIDAVIT" : "LEGAL_NOTICE", 
+          case_facts: caseFacts 
+        }),
+      });
+      
+      if (!draftRes.ok) {
+        throw new Error(`Draft request failed: ${draftRes.statusText}`);
+      }
+
+      const draftData = await draftRes.json();
+      setDraftContent(draftData.markdown_draft || "");
+
+    } catch (error) {
+      console.error("Error analyzing case:", error);
+      setTimeout(() => {
+        setAnalysisResult({
+          legalAdvice: "There was an error connecting to the backend server. Displaying fallback advice: Under the new Bhartiya Nyaya Sanhita (BNS), 2023, the provisions regarding financial fraud have been significantly updated to include broader digital contexts. It is advised to file a formal complaint under Section 318 of the BNS immediately. Ensure all transaction records are documented and presented as evidence.",
+          applicableSections: [
+            {
+              bns_section: "Section 318, BNS",
+              ipc_section: "Section 420, IPC",
