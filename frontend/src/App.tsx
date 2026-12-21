@@ -218,3 +218,23 @@ export default function App() {
       a.download = "SunJustia_Draft.pdf";
       document.body.appendChild(a);
       a.click();
+      a.remove();
+    } catch (error) {
+      console.error("PDF Export failed:", error);
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
+  if (!role) {
+    return (
+      <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 flex flex-col items-center justify-center p-6 selection:bg-amber-500/30 selection:text-amber-200">
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.02]">
+          <Scale className="w-[800px] h-[800px] text-zinc-900 dark:text-zinc-100" />
+        </div>
+        
+        <div className="z-10 text-center mb-12">
+          <img 
+            src="/logo.png" 
+            alt="SunJustia Logo" 
+            className="w-24 h-24 rounded-2xl shadow-xl border border-zinc-200 dark:border-zinc-800 mx-auto mb-8 object-contain" 
