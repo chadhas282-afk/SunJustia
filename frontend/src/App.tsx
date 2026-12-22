@@ -418,3 +418,23 @@ export default function App() {
           <div className="h-16 bg-white dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between px-6 flex-shrink-0">
             <div className="flex items-center gap-3 text-zinc-900 dark:text-zinc-100">
               <FileText className="w-5 h-5 text-amber-500" />
+              <h2 className="font-bold tracking-wide">Court-Ready Draft</h2>
+            </div>
+            
+            <div className="flex gap-3">
+              <button className="flex items-center gap-2 px-4 py-2 bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-lg hover:bg-zinc-200 dark:hover:bg-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors text-sm font-medium border border-zinc-300 dark:border-zinc-700 cursor-pointer">
+                <Save className="w-4 h-4" /> 
+                <span className="hidden sm:inline">Save Draft</span>
+              </button>
+              <button 
+                onClick={handleExportPDF}
+                disabled={isExporting || !draftContent}
+                className="flex items-center gap-2 px-4 py-2 bg-amber-500 hover:bg-amber-400 text-zinc-950 rounded-lg transition-colors text-sm font-bold shadow-lg disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
+              >
+                {isExporting ? <Loader2 className="w-4 h-4 animate-spin text-zinc-950" /> : <Download className="w-4 h-4 text-zinc-950" />}
+                <span className="hidden sm:inline">{isExporting ? "Exporting..." : "Export PDF"}</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="flex-1 overflow-y-auto bg-zinc-50 dark:bg-zinc-950 p-8 sm:p-12 relative scrollbar-thin scrollbar-thumb-zinc-300 dark:scrollbar-thumb-zinc-800 scrollbar-track-transparent">
