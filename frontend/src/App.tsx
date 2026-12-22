@@ -438,3 +438,23 @@ export default function App() {
           </div>
 
           <div className="flex-1 overflow-y-auto bg-zinc-50 dark:bg-zinc-950 p-8 sm:p-12 relative scrollbar-thin scrollbar-thumb-zinc-300 dark:scrollbar-thumb-zinc-800 scrollbar-track-transparent">
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.03]">
+              <Scale className="w-96 h-96 text-zinc-900 dark:text-zinc-100" />
+            </div>
+
+            {isLoading && (
+              <div className="absolute inset-0 bg-zinc-50/95 dark:bg-zinc-950/95 flex flex-col items-center justify-center z-20 animate-in fade-in duration-300 rounded-b-3xl">
+                <img 
+                  src="/logo.png" 
+                  alt="SunJustia Logo" 
+                  className="w-24 h-24 rounded-2xl shadow-xl border border-zinc-200 dark:border-zinc-800 mb-8 animate-pulse object-contain" 
+                />
+                <h3 className="text-2xl font-bold tracking-wider text-amber-500 mb-2 animate-pulse">SUN is checking the LAW books...</h3>
+                <p className="text-zinc-600 dark:text-zinc-400">Cross-referencing BNS and IPC sections for your case</p>
+              </div>
+            )}
+
+            {draftContent ? (
+              <textarea
+                value={draftContent}
+                onChange={(e) => setDraftContent(e.target.value)}
