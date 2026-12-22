@@ -378,3 +378,23 @@ export default function App() {
                 </div>
                 
                 <div className="p-5 max-h-[250px] overflow-y-auto scrollbar-thin scrollbar-thumb-zinc-700 scrollbar-track-transparent">
+                  <ul className="space-y-4">
+                    {analysisResult.applicableSections.length > 0 ? (
+                      analysisResult.applicableSections.map((sec, idx) => (
+                        <li key={idx} className="bg-zinc-50 dark:bg-zinc-950/50 border border-zinc-200 dark:border-zinc-800 p-4 rounded-xl relative overflow-hidden group hover:border-amber-500/30 transition-colors">
+                          <div className="absolute left-0 top-0 bottom-0 w-1 bg-amber-500/50 group-hover:bg-amber-500 transition-colors" />
+                          <div className="font-bold text-amber-500 dark:text-amber-400 flex items-center gap-2 mb-2">
+                            <CheckCircle2 className="w-4 h-4 text-amber-500" />
+                            {activeTab === "BNS" ? sec.bns_section : sec.ipc_section}
+                          </div>
+                          <div className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed pl-6">
+                            <span className="text-zinc-700 dark:text-zinc-300 font-medium mr-2">Context:</span> 
+                            {sec.change_explanation}
+                          </div>
+                        </li>
+                      ))
+                    ) : (
+                      <li className="text-center text-zinc-500 py-4 italic">No specific sections identified.</li>
+                    )}
+                  </ul>
+                </div>
