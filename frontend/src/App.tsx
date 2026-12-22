@@ -338,3 +338,23 @@ export default function App() {
             <button
               onClick={handleAnalyzeCase}
               disabled={isLoading || !caseFacts.trim()}
+              className="mt-6 w-full flex items-center justify-center gap-3 py-4 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-zinc-950 font-bold rounded-xl disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg shadow-amber-500/20 transform hover:-translate-y-0.5 cursor-pointer"
+            >
+              {isLoading ? (
+                <>
+                  <Loader2 className="w-5 h-5 animate-spin" />
+                  Analyzing Legal Nuances...
+                </>
+              ) : (
+                <>
+                  <Scale className="w-5 h-5" />
+                  Analyze Case & Generate Draft
+                </>
+              )}
+            </button>
+          </section>
+
+          {analysisResult && (
+            <div className="flex-1 flex flex-col gap-6 overflow-hidden animate-in slide-in-from-bottom-8 duration-700 fade-in">
+              
+              <section className="bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden shadow-2xl flex-shrink-0">
