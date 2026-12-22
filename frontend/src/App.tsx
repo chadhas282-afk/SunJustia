@@ -398,3 +398,23 @@ export default function App() {
                     )}
                   </ul>
                 </div>
+              </section>
+
+              <section className="bg-gradient-to-br from-amber-500/10 to-transparent border border-amber-500/20 rounded-2xl p-6 flex-1 overflow-y-auto shadow-2xl scrollbar-thin scrollbar-thumb-amber-500/20 scrollbar-track-transparent">
+                <h3 className="font-bold text-amber-500 mb-4 flex items-center gap-2">
+                  <Sun className="w-5 h-5" /> AI Legal Analysis (Bilingual)
+                </h3>
+                <div className="prose dark:prose-invert prose-amber max-w-none prose-p:leading-relaxed prose-p:text-zinc-700 dark:prose-p:text-zinc-300 prose-headings:text-amber-500 dark:prose-headings:text-amber-400 text-sm">
+                  <ReactMarkdown>{analysisResult.legalAdvice}</ReactMarkdown>
+                </div>
+              </section>
+
+            </div>
+          )}
+        </div>
+
+        <div className="w-full lg:w-1/2 h-full flex flex-col bg-zinc-100 dark:bg-zinc-900 rounded-3xl overflow-hidden shadow-2xl border border-zinc-200 dark:border-zinc-800 relative shadow-amber-500/5 min-h-[500px]">
+          
+          <div className="h-16 bg-white dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between px-6 flex-shrink-0">
+            <div className="flex items-center gap-3 text-zinc-900 dark:text-zinc-100">
+              <FileText className="w-5 h-5 text-amber-500" />
