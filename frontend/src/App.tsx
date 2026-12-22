@@ -458,3 +458,23 @@ export default function App() {
               <textarea
                 value={draftContent}
                 onChange={(e) => setDraftContent(e.target.value)}
+                className="w-full min-h-full bg-transparent resize-none focus:outline-none text-zinc-900 dark:text-zinc-100 font-serif leading-loose text-base"
+                style={{ 
+                  backgroundImage: isDarkMode 
+                    ? "repeating-linear-gradient(transparent, transparent 31px, rgba(255,255,255,0.05) 31px, rgba(255,255,255,0.05) 32px)" 
+                    : "repeating-linear-gradient(transparent, transparent 31px, #e5e7eb 31px, #e5e7eb 32px)",
+                  backgroundAttachment: "local",
+                  lineHeight: "32px",
+                  paddingTop: "4px"
+                }}
+              />
+            ) : (
+              <div className="h-full flex flex-col items-center justify-center text-zinc-600 dark:text-zinc-400 font-serif text-center px-10 gap-4">
+                <div className="w-20 h-20 bg-zinc-200 dark:bg-zinc-800 rounded-full flex items-center justify-center mb-4">
+                  <FileText className="w-8 h-8 text-zinc-600 dark:text-zinc-400" />
+                </div>
+                <p className="text-xl">Your drafted legal document will seamlessly appear here.</p>
+                <p className="text-sm">Provide your case facts and click &apos;Analyze Case&apos; to generate a formal, editable draft formatted for the Indian judicial system.</p>
+              </div>
+            )}
+          </div>
