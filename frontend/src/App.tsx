@@ -358,3 +358,23 @@ export default function App() {
             <div className="flex-1 flex flex-col gap-6 overflow-hidden animate-in slide-in-from-bottom-8 duration-700 fade-in">
               
               <section className="bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden shadow-2xl flex-shrink-0">
+                <div className="flex border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950/50">
+                  <button 
+                    onClick={() => setActiveTab("BNS")} 
+                    className={`flex-1 py-4 text-sm font-semibold tracking-wide transition-colors cursor-pointer ${
+                      activeTab === "BNS" ? "text-amber-500 border-b-2 border-amber-500 bg-white dark:bg-zinc-900/50" : "text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200"
+                    }`}
+                  >
+                    BNS (New Law)
+                  </button>
+                  <button 
+                    onClick={() => setActiveTab("IPC")} 
+                    className={`flex-1 py-4 text-sm font-semibold tracking-wide transition-colors cursor-pointer ${
+                      activeTab === "IPC" ? "text-amber-500 border-b-2 border-amber-500 bg-white dark:bg-zinc-900/50" : "text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200"
+                    }`}
+                  >
+                    IPC (Historical)
+                  </button>
+                </div>
+                
+                <div className="p-5 max-h-[250px] overflow-y-auto scrollbar-thin scrollbar-thumb-zinc-700 scrollbar-track-transparent">
