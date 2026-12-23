@@ -37,3 +37,14 @@ A pre-configured [`vercel.json`](file:///Users/sahilchadha/untitled%20folder%202
    - Builds `backend-js/server.js` using `@vercel/node` for `/api/*` endpoints.
    - Builds `frontend` using `@vercel/static-build` into `dist` with SPA routing.
 5. Add any Environment Variables (`GEMINI_API_KEY`, `DATABASE_URL`) in the Vercel project settings.
+
+### Method B: Frontend on Vercel + Backend on Render/Railway
+1. Import just the `frontend` folder into Vercel.
+2. Framework Preset: **Vite**.
+3. Build Command: `npm run build`
+4. Output Directory: `dist`
+5. In Environment Variables, set:
+   ```env
+   VITE_API_URL=https://your-backend-service.onrender.com
+   ```
+6. Deploy! The frontend's [`vercel.json`](file:///Users/sahilchadha/untitled%20folder%202/SunJustia/frontend/vercel.json) handles client-side route rewrites.
