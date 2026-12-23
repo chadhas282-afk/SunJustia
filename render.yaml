@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: sunjustia-backend
+    runtime: node
+    rootDir: backend-js
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+
+  - type: web
+    name: sunjustia-frontend
