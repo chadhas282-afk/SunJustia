@@ -18,3 +18,12 @@
       "src": "/api/(.*)",
       "dest": "backend-js/server.js"
     },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "frontend/index.html"
+    }
+  ]
+}
