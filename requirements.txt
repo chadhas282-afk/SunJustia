@@ -18,3 +18,22 @@ npm install
 
 
 # 3. ENVIRONMENT VARIABLES
+# In SunJustia/backend-js/.env (optional):
+# GEMINI_API_KEY=AIzaSy...
+# PORT=8000
+# DATABASE_URL=postgresql://postgres:postgres@localhost:5432/sunjustia
+
+
+# 4. RUNNING LOCALLY
+
+# Run Backend (Port 8000)
+cd SunJustia/backend-js
+node server.js
+# Or: npm start
+
+# Run Frontend (Port 3000)
+cd SunJustia/frontend
+npm run dev
+
+
+# 5. PRODUCTION BUILD
