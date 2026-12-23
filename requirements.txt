@@ -37,3 +37,24 @@ npm run dev
 
 
 # 5. PRODUCTION BUILD
+
+# Build Frontend (outputs to dist/)
+cd SunJustia/frontend
+npm run build
+
+# Preview Frontend Production Build
+npm run preview
+
+
+# 6. TESTING COMMANDS
+
+# Health check backend
+curl -I http://localhost:8000/
+
+# Test Legal Consult API
+curl -X POST http://localhost:8000/api/v1/legal/consult \
+  -H "Content-Type: application/json" \
+  -d '{"query":"Someone defrauded me online"}'
+
+# Test Document Drafting API
+curl -X POST http://localhost:8000/api/v1/documents/draft \
