@@ -1,0 +1,20 @@
+# ==========================================
+# SUNJUSTIA - SETUP & COMMANDS REFERENCE
+# ==========================================
+
+# 1. PREREQUISITES
+# Node.js (v18 or higher recommended)
+# npm (v9 or higher recommended)
+
+# 2. INSTALLATION COMMANDS
+
+# Install Backend Dependencies
+cd SunJustia/backend-js
+npm install
+
+# Install Frontend Dependencies
+cd ../frontend
+npm install
+
+
+# 3. ENVIRONMENT VARIABLES
