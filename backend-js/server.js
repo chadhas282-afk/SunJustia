@@ -489,7 +489,7 @@ app.post('/api/v1/documents/export-pdf', async (req, res) => {
 
 if (hasFrontendDist) {
   app.use((req, res, next) => {
-    if (req.method === 'GET' && !req.path.startsWith('/api')) {
+    if (req.method === 'GET' && !req.path.startsWith('/api') && !req.path.startsWith('/assets/')) {
       return res.sendFile(FRONTEND_INDEX);
     }
     next();

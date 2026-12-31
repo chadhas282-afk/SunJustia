@@ -16,14 +16,22 @@
   "routes": [
     {
       "src": "/api/(.*)",
-      "dest": "backend-js/server.js"
+      "dest": "/backend-js/server.js"
     },
     {
       "handle": "filesystem"
     },
     {
+      "src": "/assets/(.*)",
+      "dest": "/frontend/assets/$1"
+    },
+    {
+      "src": "/([^/]+\\.(?:png|svg|ico|js|css|json|txt|woff2?|map|webmanifest))",
+      "dest": "/frontend/$1"
+    },
+    {
       "src": "/(.*)",
-      "dest": "frontend/index.html"
+      "dest": "/frontend/index.html"
     }
   ]
 }
