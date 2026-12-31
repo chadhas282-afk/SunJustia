@@ -1,3 +1,5 @@
+const fs = require('fs');
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const dotenv = require('dotenv');
@@ -377,9 +379,21 @@ async function draftLegalDocument(docType, caseFacts) {
   return getFallbackDocumentDraft(docType, caseFacts);
 }
 
-app.get('/', (req, res) => {
-  res.json({ message: "Welcome to SunJustia Unified API" });
+const FRONTEND_DIST = path.resolve(__dirname, '../frontend/dist');
+const FRONTEND_INDEX = path.join(FRONTEND_DIST, 'index.html');
+const hasFrontendDist = fs.existsSync(FRONTEND_INDEX);
+
+app.get('/api/health', (req, res) => {
+  res.json({ status: "ok", message: "Welcome to SunJustia Unified API" });
 });
+
+if (hasFrontendDist) {
+  app.use(express.static(FRONTEND_DIST));
+} else {
+  app.get('/', (req, res) => {
+    res.json({ message: "Welcome to SunJustia Unified API" });
+  });
+}
 
 app.post('/api/v1/legal/consult', async (req, res) => {
   try {
@@ -472,6 +486,15 @@ app.post('/api/v1/documents/export-pdf', async (req, res) => {
     res.status(500).json({ detail: `Failed to export PDF: ${err.message}` });
   }
 });
+
+if (hasFrontendDist) {
+  app.use((req, res, next) => {
+    if (req.method === 'GET' && !req.path.startsWith('/api')) {
+      return res.sendFile(FRONTEND_INDEX);
+    }
+    next();
+  });
+}
 
 const PORT = process.env.PORT || 8000;
 if (!process.env.VERCEL) {

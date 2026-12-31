@@ -6,22 +6,23 @@ This project consists of:
 
 ---
 
-## Option 1: Deploy on Render (Recommended for Full-Stack)
+## Option 1: Deploy on Render (Single Web Service — Recommended)
 
-A complete Infrastructure-as-Code blueprint is included in [`render.yaml`](file:///Users/sahilchadha/untitled%20folder%202/SunJustia/render.yaml).
+You can deploy both the frontend and backend together in **one** Render Web Service (no Blueprint or separate static site required):
 
-### Steps:
 1. Push your code to GitHub or GitLab.
-2. Go to your [Render Dashboard](https://dashboard.render.com/).
-3. Click **New +** and select **Blueprint**.
-4. Connect your SunJustia repository.
-5. Render will automatically detect `render.yaml` and provision:
-   - **`sunjustia-backend`** (Node.js Web Service)
-   - **`sunjustia-frontend`** (Static Site)
-   - Automatically configure `VITE_API_URL` on the frontend pointing to your backend!
-6. In your backend service settings on Render, set the following environment variables:
+2. Go to [Render Dashboard](https://dashboard.render.com/) → **New +** → **Web Service**.
+3. Connect your repository and keep **Root Directory** blank (`./`).
+4. Set:
+   - **Runtime:** `Node`
+   - **Build Command:** `npm run build`
+   - **Start Command:** `npm start`
+5. Add optional Environment Variables:
    - `GEMINI_API_KEY`: *(Optional)* Your Google AI Studio API key (`AIza...`). If left blank, the built-in statutory Indian Law legal database fallback will serve advice.
    - `DATABASE_URL`: *(Optional)* PostgreSQL connection string with pgvector.
+6. Click **Create Web Service**. Express automatically serves the built `frontend/dist` app and handles `/api/*` routes on the same URL.
+
+*(A [`render.yaml`](file:///Users/sahilchadha/untitled%20folder%202/SunJustia/render.yaml) Blueprint is also included if you prefer two separate Render services via **Blueprints**.)*
 
 ---
 
